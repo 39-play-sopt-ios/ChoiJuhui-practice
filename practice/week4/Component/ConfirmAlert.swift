@@ -39,7 +39,6 @@ struct ConfirmAlertModifier<Item>: ViewModifier {
                                 }
 
                                 Button {
-                                    item = nil
                                     onConfirm(presentedItem)
                                 } label: {
                                     Text(confirmTitle)
