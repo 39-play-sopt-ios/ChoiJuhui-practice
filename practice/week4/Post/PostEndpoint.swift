@@ -36,10 +36,10 @@ enum PostEndpoint: Endpoint {
             return []
         }
         return [
-                    keyword.map { URLQueryItem(name: "keyword", value: $0) },
-                    cursor.map { URLQueryItem(name: "cursor", value: String($0)) },
-                    size.map { URLQueryItem(name: "size", value: String($0)) }
-                ].compactMap { $0 }
+            keyword.map { URLQueryItem(name: "keyword", value: $0) },
+            cursor.map { URLQueryItem(name: "cursor", value: String($0)) },
+            size.map { URLQueryItem(name: "size", value: String($0)) }
+        ].compactMap { $0 }
     }
     
     var body: (any Encodable)? {
