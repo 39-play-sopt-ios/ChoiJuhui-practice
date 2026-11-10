@@ -17,20 +17,20 @@ struct PostListView: View {
             
             ScrollView {
                 LazyVStack(spacing: 16) {
-                    ForEach(viewModel.posts) { post in
-                        PostCardView(post: post)
+                    ForEach(viewModel.rows) { row in
+                        PostCardView(post: row.post)
                             .onTapGesture {
-                                viewModel.requestEdit(post)
+                                viewModel.requestEdit(row.post)
                             }
                             .onLongPressGesture {
-                                viewModel.requestDelete(post)
+                                viewModel.requestDelete(row.post)
                             }
                             .onAppear {
-                                Task { await viewModel.loadMoreIfNeeded(current: post) }
+                                Task { await viewModel.loadMoreIfNeeded(current: row) }
                             }
                     }
-                    
-                    if viewModel.isLoading && !viewModel.posts.isEmpty {
+
+                    if viewModel.isLoading && !viewModel.rows.isEmpty {
                         ProgressView()
                             .padding(.vertical, 16)
                     }
